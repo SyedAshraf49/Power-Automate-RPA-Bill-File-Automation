@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep the synthetic sample outputs tracked for reproducible review.
+# Do not commit real invoices, credentials, or PAD exports containing local user data.

@@ -1,0 +1,17 @@
+Run started: 2026-12-28T08:56:19+00:00
+Input folder: input_invoices
+Processed date: 2026-12-28
+FILE_OK file=bill_001.csv rows=2
+FILE_OK file=bill_002.csv rows=2
+FILE_OK file=bill_003.csv rows=1
+
+Run summary:
+Files found: 3
+Files processed: 3
+Files failed: 0
+Rows read: 5
+Rows written: 5
+Invalid rows: 0
+High priority rows: 2
+Normal priority rows: 3
+Errors: 0
