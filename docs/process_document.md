@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This project demonstrates a small invoice-cleaning workflow using a Python companion and a planned Power Automate Desktop (PAD) flow. It complements the internship RBAC Dashboard by illustrating repeatable data processing and local file/UI automation; it does not connect to the dashboard or its database.
+This project implements the same invoice-cleaning workflow in Python and Power Automate Desktop (PAD). Python handles repeatable data processing; the PAD flow runs local file/UI automation on Windows. The project complements the internship RBAC Dashboard but does not connect to its application or database.
 
 ## Scope and inputs
 
@@ -22,10 +22,10 @@ Handle errors at two levels. A row validation error (such as an empty or nonnume
 
 A blank-Amount CSV can still be read normally, so that fixture tests `ValidateRow` and is not, by itself, proof that file-level error handling works. Separately test file recovery with a temporary missing or locked file and verify that the next file is processed.
 
-The Python companion, `python_version/clean_bills.py`, uses pandas and openpyxl, writes `output_summary.xlsx` and `run_log.txt`, and reports summary counts. The PAD flow should be authored and run locally in Power Automate Desktop on Windows, using paths in the local cloned repository. This repository stores documentation and may store an optional sanitized flow export; it does not provide a PAD runtime.
+The Python companion, `python_version/clean_bills.py`, uses pandas and openpyxl, writes `output_summary.xlsx` and `run_log.txt`, and reports summary counts. The PAD flow is authored and run locally in Power Automate Desktop on Windows, using paths in the local cloned repository. This repository contains the build guide and output evidence; the executable flow remains in the local PAD environment and is not included as an exported package.
 
 ## Development and deployment boundary
 
-Implement the workflow in stages: V1 discovers files, reads CSVs, and displays row counts; V2 validates rows, applies priority, and writes output/logs; V3 adds per-file On Error handling, reusable `ValidateRow` checks, and bad-input tests.
+The workflow was built in stages: file discovery and CSV reading; row validation, priority assignment, Excel output, and logging; then per-file error handling and bad-input tests.
 
 Vercel could host a separate static documentation or project-showcase site if one is built. It cannot run PAD or replace local file access. No web app or Vercel deployment is included or configured in this scope. Commit generated workbooks and logs only when they are confirmed to contain sanitized synthetic examples.

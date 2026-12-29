@@ -1,6 +1,6 @@
 # Power Automate Desktop flow: build and test guide
 
-This document is a build guide, **not an exported or completed PAD flow**. Create and run the automation in Power Automate Desktop on Windows. GitHub stores these supporting instructions and, optionally, a sanitized flow export; it does not execute PAD.
+This document records how to build and configure the completed local PAD flow. The automation was authored and run in Power Automate Desktop on Windows. GitHub stores this guide and output evidence; the executable flow has not been exported into the repository, and GitHub does not execute PAD.
 
 ## Inputs, outputs, and business rules
 
@@ -77,9 +77,9 @@ Wrap the read/process work for each `CurrentFile` in a **per-file On Error** blo
 - Check other statuses and amounts at or below the threshold produce `Normal`.
 - Put `sample-data/invalid/` outside `InputFolder`; copy its empty-Amount fixture into a temporary test input only when testing `ValidateRow`. Confirm it is logged and skipped while later rows continue.
 - The empty-Amount fixture tests **row validation**, not necessarily the file-level On Error block, because a CSV with a blank field can still be read successfully.
-- Test file-level recovery separately by temporarily using a missing or locked CSV path. Confirm the filename/reason is logged and the next file is processed. Restore the normal input path afterward.
+- Test file-level recovery separately from row validation. The completed flow test uses a temporary filename condition to raise a custom error inside the per-file error block; confirm the failed filename is logged and the outer loop continues. Remove the temporary test file afterward.
 - Verify output column order, local `YYYY-MM-DD` date, counts, and that no real or sensitive data appears in output or logs.
 
 ## Screenshots
 
-After the flow exists and has been run, capture the flow designer, Variables pane, per-file On Error block, and successful run. See [`screenshots/README.md`](screenshots/README.md). Do not add mock or placeholder images as if they were genuine run evidence.
+The current captures show the Excel output and a successful-run log. See [`screenshots/README.md`](screenshots/README.md). Add flow designer, Variables pane, and error-block captures when available; use genuine screenshots with synthetic data only.
