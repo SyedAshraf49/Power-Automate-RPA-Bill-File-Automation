@@ -20,13 +20,13 @@ The repository currently contains the two output screenshots below. They show th
 
 ![Excel workbook showing the five synthetic invoice rows, priority values, and processing date.](power-automate/screenshots/output-summary-workbook.png)
 
-*Caption: PAD-generated `output_summary.xlsx` with the six required columns and five processed sample invoices. The two invoices that meet both priority conditions are marked `High`.*
+*PAD-generated `output_summary.xlsx` with the six required columns and five processed sample invoices. The two invoices that meet both priority conditions are marked `High`.*
 
 ### Successful run log
 
 ![Run log showing three files attempted and succeeded, five rows read and written, and zero errors.](power-automate/screenshots/successful-run-log.png)
 
-*Caption: Normal-run totals in `run_log.txt`: three files attempted and succeeded, five rows read and written, and zero errors.*
+*Normal-run totals in `run_log.txt`: three files attempted and succeeded, five rows read and written, and zero errors.*
 
 ## Implementations
 
